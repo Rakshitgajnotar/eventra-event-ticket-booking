@@ -225,25 +225,6 @@ Open `http://localhost:5173`.
 
 ---
 
-## Testing & Verification Report
-
-Tests run against an isolated in-memory MongoDB Replica Set (`MongoMemoryReplSet`) using Jest and Supertest.
-
-```bash
-cd backend
-npm test
-npm run test:coverage
-```
-
-**Latest Verified Results:**
-- **Backend Test Suite**: **8/8 suites passed, 27/27 tests passed** (`24.793 s` test execution).
-  - Unit tests: `authService.unit.test.js`, `eventService.unit.test.js`, `bookingService.unit.test.js`
-  - Integration & Concurrency tests: `auth.test.js`, `events.test.js`, `bookings.test.js`, `admin.test.js`, `e2e.journey.test.js`
-  - Code coverage: **86.3% Statements**, **63.06% Branches**, **88.73% Functions**, **88.72% Lines**.
-- **Frontend Production Build (`npm run build` in `frontend/`)**: Passed (`2530` modules transformed, built in `10.81 s`).
-
----
-
 ## Deployment Instructions
 
 1. **Database**: Provision a MongoDB Atlas cluster, allow network access, and copy the connection string with `/eventra`.
@@ -252,9 +233,61 @@ npm run test:coverage
 
 ---
 
-## Screenshots
+# Testing and Test Report
 
-*(Add screenshots of the Landing Page, Explore Events, Event Details & Digital QR Pass, My Bookings, and Admin Studio here prior to final submission.)*
+### Testing Frameworks & Tools
+- **Backend**: Jest (`29.7.0`), Supertest (`7.0.0`), and `mongodb-memory-server` (`MongoMemoryReplSet` supporting real ACID transactions).
+- **Frontend**: Vite production build verification (`npm run build`) and Playwright headless Chrome UI verification (`1440 × 900`).
+
+### How to Execute Tests
+```bash
+# Run backend unit, integration, concurrency, and E2E journey tests
+cd backend
+npm test
+
+# Run with coverage report
+npm run test:coverage
+
+# Verify frontend production build
+cd ../frontend
+npm run build
+```
+
+### Observed Results
+- **Backend Suite**: **8/8 suites passed, 27/27 tests passed** (`86.3%` statements, `88.72%` lines).
+- **Frontend Build**: Passed (`2530` modules transformed in `8.77 s`).
+- **Full Report & Logs**: See [test-report.md](test-report.md), [test-results/backend-test-output.txt](test-results/backend-test-output.txt), and [test-results/build-output.txt](test-results/build-output.txt).
+
+---
+
+# Application Screenshots
+
+### 1. Landing / Home Page
+![EVENTRA Home](screenshots/01-home.png)
+
+### 2. Explore Events (Search & Filter)
+![Explore Events](screenshots/02-explore-events.png)
+
+### 3. Event Details & Seat Selection
+![Event Details](screenshots/03-event-details.png)
+
+### 4. Login Page
+![Login Page](screenshots/04-login.png)
+
+### 5. Registration Page
+![Registration Page](screenshots/05-register.png)
+
+### 6. Booking Confirmation & Digital QR Pass
+![Booking Confirmation](screenshots/06-booking-confirmation.png)
+
+### 7. My Bookings
+![My Bookings](screenshots/07-my-bookings.png)
+
+### 8. Admin Dashboard (Analytics & Occupancy)
+![Admin Dashboard](screenshots/08-admin-dashboard.png)
+
+### 9. Admin Event Management (Events Studio)
+![Event Management](screenshots/09-event-management.png)
 
 ---
 

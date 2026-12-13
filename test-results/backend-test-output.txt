@@ -1,0 +1,60 @@
+
+> eventra-backend@1.0.0 test:coverage
+> cross-env NODE_ENV=test jest --runInBand --forceExit --coverage
+
+PASS tests/e2e.journey.test.js (6.446 s)
+PASS tests/bookings.test.js
+PASS tests/admin.test.js
+PASS tests/events.test.js
+PASS tests/auth.test.js
+PASS tests/unit/bookingService.unit.test.js
+PASS tests/unit/eventService.unit.test.js
+PASS tests/unit/authService.unit.test.js
+------------------------|---------|----------|---------|---------|--------------------------------------------------------------------
+File                    | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s                                                  
+------------------------|---------|----------|---------|---------|--------------------------------------------------------------------
+All files               |    86.3 |    63.06 |   88.73 |   88.72 |                                                                    
+ backend                |   87.09 |       50 |      50 |   87.09 |                                                                    
+  app.js                |   87.09 |       50 |      50 |   87.09 | 26,30-40,44                                                        
+ backend/config         |   83.33 |       50 |     100 |   83.33 |                                                                    
+  env.js                |   83.33 |       50 |     100 |   83.33 | 15                                                                 
+ backend/controllers    |   96.61 |       50 |   93.33 |   96.61 |                                                                    
+  adminController.js    |     100 |      100 |     100 |     100 |                                                                    
+  authController.js     |   83.33 |      100 |   66.66 |   83.33 | 23-24                                                              
+  bookingController.js  |     100 |       50 |     100 |     100 | 5                                                                  
+  eventController.js    |     100 |       50 |     100 |     100 | 59                                                                 
+ backend/middleware     |   82.25 |    72.72 |   77.77 |   82.75 |                                                                    
+  authMiddleware.js     |    92.3 |    83.33 |     100 |      92 | 16,28                                                              
+  errorMiddleware.js    |    62.5 |    66.66 |   33.33 |   65.21 | 4,13-14,24-30,34                                                   
+  validateMiddleware.js |     100 |       75 |     100 |     100 | 12-15                                                              
+ backend/models         |   96.15 |       50 |     100 |     100 |                                                                    
+  Booking.js            |     100 |      100 |     100 |     100 |                                                                    
+  Event.js              |     100 |      100 |     100 |     100 |                                                                    
+  User.js               |   91.66 |       50 |     100 |     100 | 39                                                                 
+ backend/routes         |     100 |       50 |     100 |     100 |                                                                    
+  adminRoutes.js        |     100 |      100 |     100 |     100 |                                                                    
+  authRoutes.js         |     100 |       50 |     100 |     100 | 12                                                                 
+  bookingRoutes.js      |     100 |      100 |     100 |     100 |                                                                    
+  eventRoutes.js        |     100 |      100 |     100 |     100 |                                                                    
+ backend/services       |   80.52 |    62.03 |   92.59 |   83.93 |                                                                    
+  adminService.js       |   79.41 |    46.15 |   85.71 |   77.41 | 177,187-196                                                        
+  authService.js        |   81.48 |     62.5 |      75 |   80.76 | 37,54-58                                                           
+  bookingService.js     |   89.28 |    73.33 |     100 |   89.28 | 18,26,50,73,99,128                                                 
+  eventService.js       |   77.33 |     62.6 |     100 |   83.82 | 21-22,60,64,97-100,109,123-142,182,213,237,253,255,259,282,297,312 
+ backend/utils          |   96.55 |       75 |     100 |   96.42 |                                                                    
+  ApiError.js           |     100 |    66.66 |     100 |     100 | 5                                                                  
+  asyncHandler.js       |     100 |      100 |     100 |     100 |                                                                    
+  generateToken.js      |     100 |      100 |     100 |     100 |                                                                    
+  transaction.js        |    92.3 |       80 |     100 |    92.3 | 23                                                                 
+ backend/validators     |   84.09 |       65 |      75 |   90.24 |                                                                    
+  authValidator.js      |     100 |      100 |     100 |     100 |                                                                    
+  bookingValidator.js   |     100 |      100 |     100 |     100 |                                                                    
+  eventValidator.js     |   79.41 |       65 |      75 |   87.09 | 38-39,62,116                                                       
+------------------------|---------|----------|---------|---------|--------------------------------------------------------------------
+
+Test Suites: 8 passed, 8 total
+Tests:       27 passed, 27 total
+Snapshots:   0 total
+Time:        28.686 s
+Ran all test suites.
+Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?
