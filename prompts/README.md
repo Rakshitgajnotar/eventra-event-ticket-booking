@@ -16,7 +16,7 @@ This document contains the complete, chronological prompt and conversation histo
 | 4 | 2026-12-13T13:09:42Z | *[User attached a screenshot]* |
 | 5 | 2026-12-13T13:11:16Z | now? |
 | 6 | 2026-12-13T13:14:23Z | how can i get url? |
-| 7 | 2026-12-13T13:17:31Z | mongodb+srv://rakshitgajnotar17_db_user:<REDACTED_PASSWORD>@cluster0.bcvpfge.mongodb.net/ |
+| 7 | 2026-12-13T13:17:31Z | mongodb+srv://<REDACTED_DB_USER>:<REDACTED_PASSWORD>@<REDACTED_CLUSTER>.mongodb.net/ |
 | 8 | 2026-12-13T13:19:48Z | close server |
 | 9 | 2026-12-13T13:55:39Z | # PROMPT 2 — Implement Complete Backend, Booking Logic and TDD for EVENTRA |
 | 10 | 2026-12-13T15:25:30Z | # PROMPT 3 — Finalize EVENTRA, Integrate Frontend and Backend, Polish UI and Prepare Asses |
@@ -466,7 +466,7 @@ Atlas usually opens a **"Connect to Cluster"** setup popup right after creating 
    PORT=5000
    NODE_ENV=development
    MONGODB_URI=mongodb+srv://eventra_admin:YOUR_PASSWORD@cluster0.xxxxx.mongodb.net/eventra?retryWrites=true&w=majority&appName=Cluster0
-   JWT_SECRET=eventra_super_secret_local_key_2026
+   JWT_SECRET=<REDACTED_JWT_SECRET>
    JWT_EXPIRES_IN=7d
    CLIENT_URL=http://localhost:5173
    ```
@@ -552,7 +552,7 @@ how can i get url?
 You're currently in the **Security (Lock)** tab! Here's how to grab the URL from right here:
 
 ### 1. (Optional) Set/Verify Your Password & IP Access
-- Your username is **`rakshitgajnotar17_db_user`**. If you don't have its password saved, click **`EDIT`** on that row → **`Edit Password`** → type a simple alphanumeric password → click **`Update User`**.
+- Your username is **`<REDACTED_DB_USER>`**. If you don't have its password saved, click **`EDIT`** on that row → **`Edit Password`** → type a simple alphanumeric password → click **`Update User`**.
 - On the left menu under **NETWORK ACCESS**, click **`IP Access List`** and make sure your IP (or `0.0.0.0/0` via **`+ ADD IP ADDRESS`** → **`Allow Access from Anywhere`**) is listed.
 
 ---
@@ -566,7 +566,7 @@ You're currently in the **Security (Lock)** tab! Here's how to grab the URL from
 
 It will look like:
 ```text
-mongodb+srv://rakshitgajnotar17_db_user:<db_password>@cluster0.xxxxx.mongodb.net/?appName=Cluster0
+mongodb+srv://<REDACTED_DB_USER>:<db_password>@cluster0.xxxxx.mongodb.net/?appName=Cluster0
 ```
 Replace `<db_password>` with your password and add `eventra` before `?` (e.g. `...mongodb.net/eventra?appName=Cluster0`). Once you have it, paste it here or into `backend/.env` and we'll seed and launch!
 
@@ -576,7 +576,7 @@ Replace `<db_password>` with your password and add `eventra` before `?` (e.g. `.
 
 #### User
 
-mongodb+srv://rakshitgajnotar17_db_user:<REDACTED_PASSWORD>@cluster0.bcvpfge.mongodb.net/
+mongodb+srv://<REDACTED_DB_USER>:<REDACTED_PASSWORD>@<REDACTED_CLUSTER>.mongodb.net/
 in this copied url there is no "? "
 
 #### Assistant
@@ -588,7 +588,7 @@ Everything is configured, seeded, and running!
    - [backend/.env](file:///c:/Users/Admin/OneDrive/Desktop/Projects/Incubyte/backend/.env) with your MongoDB Atlas URI (`/eventra?retryWrites=true&w=majority`) and a generated `JWT_SECRET`.
    - [frontend/.env](file:///c:/Users/Admin/OneDrive/Desktop/Projects/Incubyte/frontend/.env) pointing to `http://localhost:5000/api`.
 2. **Seeded MongoDB Atlas** (`npm run seed`):
-   - Connected to `ac-vzeaoyz-shard-00-00.bcvpfge.mongodb.net`.
+   - Connected to `<REDACTED_ATLAS_HOST>`.
    - Seeded **3 users**, **14 events** (including upcoming, featured, sold-out, and past events), and **7 sample bookings**.
 3. **Started Both Servers**:
    - **Backend API**: Running on `http://localhost:5000` (connected to Atlas).
@@ -1292,7 +1292,7 @@ Finally, provide a concise final report with completed features, test results, r
 - **Backend Tests (`npm run test:coverage` in `backend/`)**: **8/8 suites passed, 27/27 tests passed** (`24.793 s`) against `MongoMemoryReplSet` (including [e2e.journey.test.js](file:///c:/Users/Admin/OneDrive/Desktop/Projects/Incubyte/backend/tests/e2e.journey.test.js) covering the 10-step User Flow, 8-step Admin Flow, RBAC, and concurrency tests).
   - Coverage: **86.3% Statements**, **63.06% Branches**, **88.73% Functions**, **88.72% Lines**.
 - **Frontend Production Build (`npm run build` in `frontend/`)**: Passed (`2530` modules transformed, built in `10.81 s`).
-- **Live Server & Atlas Check**: Verified backend (`:5000/api/health`, `:5000/api/events`, connected to `ac-vzeaoyz-shard-00-01.bcvpfge.mongodb.net`) and Vite frontend (`:5173`) returned HTTP `200`, then stopped both temporary server daemons cleanly.
+- **Live Server & Atlas Check**: Verified backend (`:5000/api/health`, `:5000/api/events`, connected to `<REDACTED_ATLAS_HOST>`) and Vite frontend (`:5173`) returned HTTP `200`, then stopped both temporary server daemons cleanly.
 
 ---
 
